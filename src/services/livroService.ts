@@ -1,31 +1,30 @@
-import type { CategoriaLivro } from "../types/LivroTypes.js"
+import type { CategoriaLivro } from "../types/LivroTypes.js";
 
 export function validarAnoPublicacao(ano: number): boolean {
-   if (ano < 1450) {
+    if (ano < 1450 || ano > new Date().getFullYear()) {
         return false;
-
-   } else if (ano > new Date().getFullYear()) {
-        return false;
-
-   } 
+    }
 
     return true;
 }
 
-export function calcularPrazoEmprestrimo(categoria: CategoriaLivro, prazo: number): number {
-    if (categoria == "ficcao") {
-        return prazo = 7
+export function calcularPrazoEmprestrimo(
+    categoria: CategoriaLivro,
+    prazo: number
+): number {
 
-    } else if (categoria == "tecnico") {
-        return prazo = 14
+    if (categoria === "ficcao") {
+        return 7;
 
-    } else if (categoria == "historia") {
-        return prazo = 10
+    } else if (categoria === "tecnico") {
+        return 14;
 
-    } else if (categoria == "infantil") {
-        return prazo = 7
-        
+    } else if (categoria === "historia") {
+        return 10;
+
+    } else if (categoria === "infantil") {
+        return 7;
     }
 
-    return prazo
+    return prazo;
 }
