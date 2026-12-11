@@ -25,4 +25,28 @@ export class Livro {
         this.disponivel = disponivel;
     }
 
+    getId(): number {
+        return this.id;
+    }
+
+    getTitulo(): string {
+        return this.titulo;
+    }
+
+    getAutor(): string {
+        return this.autor;
+    }
+
+    getAnoPublicacao(): number {
+        return this.anoPublicacao;
+    }
+
+    getCategoria(): CategoriaLivro {
+        return this.categoria;
+    }
+
+    getDisponivel(): boolean {
+        return this.disponivel;
+    }
+
 }
