@@ -34,10 +34,12 @@ export function buscarLivroPorId(req: Request, res: Response) {
 // 03 - CADASTRAR LIVRO
 export function cadastrarLivro(req: Request, res: Response) {
     const {
+        id,
         titulo,
         autor,
         anoPublicacao,
-        categoria
+        categoria,
+        disponivel,
     } = req.body;
 
     if (!titulo || !autor || !anoPublicacao || !categoria) {
@@ -53,12 +55,12 @@ export function cadastrarLivro(req: Request, res: Response) {
     }
 
     const novoLivro = new Livro(
-        proximoId,
+        Number(id),
         titulo,
         autor,
         Number(anoPublicacao),
         categoria as CategoriaLivro,
-        true
+        disponivel,
     );
 
     livros.push(novoLivro);
